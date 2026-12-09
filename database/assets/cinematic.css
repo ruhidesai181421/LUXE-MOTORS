@@ -1,0 +1,64 @@
+/* ================================================================
+   LUXE MOTORS — cinematic.css
+   Additive cinematic & component layer loaded AFTER style.css.
+   (Core design system: assets/style.css)
+   ================================================================ */
+
+/* ---------- header: elegant garage pill ---------- */
+.gpill{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:100px;
+  border:1px solid var(--line);background:rgba(255,255,255,.55);
+  font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);
+  transition:border-color .35s var(--ease),box-shadow .35s,var(--ease),background .35s}
+.gpill svg{width:14px;height:14px;fill:none;stroke:var(--plum);stroke-width:1.8;transition:fill .3s,transform .3s}
+.gpill:hover{border-color:var(--plum);box-shadow:0 10px 26px -14px rgba(74,49,96,.45);background:#fff}
+.gpill:hover svg{transform:scale(1.12)}
+.gpill.has svg{fill:var(--plum)}
+.gpill__n{min-width:17px;height:17px;padding-inline:4.5px;border-radius:9px;background:var(--plum);
+  color:var(--ivory);font-size:9px;font-weight:800;display:grid;place-items:center}
+@media (max-width:680px){.gpill__t{display:none}.gpill{padding:10px 13px}}
+
+/* ---------- colour dots on car cards ---------- */
+.cdotrow{display:flex;align-items:center;gap:7px;margin-top:-2px}
+.cdot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(16,19,27,.22);flex:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.7),rgba(255,255,255,0) 45%),var(--c,#ccc)}
+.cdot-more{font-size:10px;color:var(--mut);font-weight:600;letter-spacing:.06em}
+
+/* ---------- hero: multi-brand crossfade slideshow ---------- */
+.hpl__fig{position:relative;aspect-ratio:16/10.8}
+.hpl__fig img.hs{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  animation:hplFade 13.5s ease-in-out infinite}
+.hpl__fig img.hs1{animation-delay:0s}
+.hpl__fig img.hs2{animation-delay:4.5s}
+.hpl__fig img.hs3{animation-delay:9s}
+@keyframes hplFade{
+  0%{opacity:0;transform:scale(1.055)}
+  4.5%{opacity:1}
+  30%{opacity:1;transform:scale(1.02)}
+  37%{opacity:0;transform:scale(1)}
+  100%{opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .hpl__fig img.hs{animation:none!important}
+  .hpl__fig img.hs1{opacity:1}
+}
+
+/* ---------- colour studio: real-photo markers ---------- */
+.st-finishbadge{position:absolute;top:20px;right:20px;z-index:2;background:rgba(250,248,245,.88);
+  backdrop-filter:blur(10px);border:1px solid rgba(16,19,27,.12);border-radius:100px;
+  padding:9px 18px;font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--ink);
+  box-shadow:0 14px 34px -14px rgba(16,19,27,.35)}
+.picbadge{flex:none;font-size:8.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  color:#26502E;background:var(--sage);border:1px solid #A8C8A8;border-radius:100px;padding:4px 10px}
+.studio__stage .cap b{font-weight:700;font-style:italic}
+
+/* ---------- garage empty-state heart stays petite ---------- */
+.empty .heart-big{width:56px;height:56px}
+.empty .heart-big svg{width:21px;height:21px}
+
+/* ---------- gentle floating atmosphere for light scenes ---------- */
+.hero2::before,.hero2::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.hero2::before{width:220px;height:220px;right:-60px;top:-60px;background:radial-gradient(closest-side,rgba(201,188,230,.5),transparent);
+  animation:driftA 11s ease-in-out infinite alternate}
+.hero2::after{width:180px;height:180px;left:-50px;bottom:-50px;background:radial-gradient(closest-side,rgba(196,217,236,.55),transparent);
+  animation:driftA 13s ease-in-out infinite alternate-reverse}
+@keyframes driftA{from{transform:translate(0,0)}to{transform:translate(-16px,14px)}}
