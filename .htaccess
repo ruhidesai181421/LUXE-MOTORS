@@ -1,0 +1,24 @@
+# LUXE MOTORS — clean URLs for Apache / XAMPP
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+
+# Let real assets, uploads and the separate admin entry point load normally.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [END]
+
+# Separate admin entry point:  /admin  /admin/login  /admin/cars  /admin/customers ...
+RewriteRule ^admin/?$ admin.php [END,QSA]
+RewriteRule ^admin/(login|dashboard|cars|brands|testdrives|enquiries|reviews|customers|sales|admins|content|activity)/?$ admin.php?tab=$1 [END,QSA]
+
+# Dynamic detail pages.
+RewriteRule ^car/([a-zA-Z0-9-]+)/?$ index.php?route=car&id=$1 [END,QSA]
+RewriteRule ^story/([a-zA-Z0-9-]+)/?$ index.php?route=story&id=$1 [END,QSA]
+
+# All public pages use one central PHP router.
+RewriteRule ^(collection|test-drive|about|login|register|dashboard|luxe-match|garage|colour-studio|showroom|logout|missing)/?$ index.php?route=$1 [END,QSA]
+RewriteRule ^$ index.php?route=home [END,QSA]
+
+# Friendly 404.
+RewriteRule ^(.+?)/?$ index.php?route=missing [END,QSA]
